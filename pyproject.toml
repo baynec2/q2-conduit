@@ -1,0 +1,12 @@
+[build-system]
+requires = [
+  "setuptools>=64",
+  "wheel",
+  "versioneer[toml]>=0.21"   # <-- add this
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+# optional tweaks:
+version_scheme = "no-guess-dev"
+local_scheme = "node-and-date"

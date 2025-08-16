@@ -1,7 +1,7 @@
 import pandas
 from q2_types.feature_table import FeatureTable, Frequency
 from q2_types.feature_data import FeatureData, Taxonomy
-from qiime2.plugin import (Plugin, Citations, Bool)
+from qiime2.plugin import (Plugin, Citations)
 import q2_conduit
 from q2_conduit._formats_and_types import (
     ConduitCountTable, ConduitCountFormat, ConduitCountDirectoryFormat,
@@ -10,14 +10,14 @@ from q2_conduit._formats_and_types import (
 
 
 plugin = Plugin(
-    name=q2_conduit.__plugin_name__,
+    name=q2_conduit.PLUGIN_NAME,
     version=q2_conduit.__version__,
-    website=q2_conduit.__url__,
-    package=q2_conduit.__package_name__,
+    website=q2_conduit.URL,
+    package=q2_conduit.PACKAGE_NAME,
     citations=Citations.load(
-        q2_conduit.__citations_fname__, package=q2_conduit.__package_name__),
-    description=q2_conduit.__long_description__,
-    short_description=q2_conduit.__description__,
+        q2_conduit.CITATIONS_FNAME, package=q2_conduit.PACKAGE_NAME),
+    description=q2_conduit.LONG_DESCRIPTION,
+    short_description=q2_conduit.DESCRIPTION,
 )
 
 plugin.register_formats(ConduitCountFormat, ConduitCountDirectoryFormat)

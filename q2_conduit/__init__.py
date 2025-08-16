@@ -7,18 +7,32 @@ from ._formats_and_types import (
 from . import _version
 __version__ = _version.get_versions()['version']
 
-__name__ = 'q2-conduit'
-__plugin_name__ = 'conduit'
-__package_name__ = 'q2_conduit'
-__description__ = 'Plugin to import Conduit results into QIIME 2.'
-__long_description__ = ('This QIIME 2 plugin imports Conduit results into '
-                        'artifacts for use in QIIME 2.')
-__license__ = 'BSD-3-Clause'
-__author__ = 'Amanda Birmingham'
-__email__ = 'abirmingham@ucsd.edu'
-__url__ = 'https://github.com/biocore/q2-conduit'
-__citations_fname__ = 'citations.bib'
+# Load metadata from package.meta.ini at runtime
+from importlib.resources import files
+from configparser import ConfigParser
 
-__all__ = ['extract', 'ConduitCountTable', 'ConduitCountFormat',
-           'ConduitCountDirectoryFormat', 'ConduitTaxonomyTable',
-           'ConduitTaxonomyFormat', 'ConduitTaxonomyDirectoryFormat']
+_cfg = ConfigParser()
+with files(__package__).joinpath("package_meta.ini").open(
+        "rt", encoding="utf-8") as f:
+    _cfg.read_file(f)
+_meta = _cfg["meta"]
+
+# Expose variables for callers
+PROJECT_NAME = _meta["project_name"]
+PLUGIN_NAME = _meta["plugin_name"]
+PACKAGE_NAME = _meta["package_name"]
+DESCRIPTION = _meta["description"]
+LONG_DESCRIPTION = _meta["long_description"]
+LICENSE = _meta["license"]
+AUTHOR = _meta["author"]
+EMAIL = _meta["email"]
+URL = _meta["url"]
+CITATIONS_FNAME = _meta["citations_fname"]
+
+__all__ = [
+    "extract",
+    "ConduitCountTable", "ConduitCountFormat", "ConduitCountDirectoryFormat",
+    "ConduitTaxonomyTable", "ConduitTaxonomyFormat", "ConduitTaxonomyDirectoryFormat",
+    "PROJECT_NAME", "PLUGIN_NAME", "PACKAGE_NAME", "DESCRIPTION", "LONG_DESCRIPTION",
+    "LICENSE", "AUTHOR", "EMAIL", "URL", "CITATIONS_FNAME", "__version__",
+]

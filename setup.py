@@ -1,22 +1,37 @@
+from configparser import ConfigParser
+from pathlib import Path
 from setuptools import setup, find_packages
 import versioneer
-import q2_conduit.__init__ as init
+
+# Read metadata without importing q2_conduit
+cfg = ConfigParser()
+cfg.read(Path("q2_conduit") / "package_meta.ini")
+META = cfg["meta"]
+
+
+DIST_NAME = META["project_name"]      # e.g. "q2-conduit"
+PKG_NAME = META["package_name"]      # e.g. "q2_conduit"
 
 setup(
-    name=init.__name__,
+    name=DIST_NAME,
     version=versioneer.get_version(),
     cmdclass=versioneer.get_cmdclass(),
     packages=find_packages(),
+    include_package_data=True,
     package_data={
-        init.__package_name__: [init.__citations_fname__]
+        PKG_NAME: [
+            META["citations_fname"],
+            "package_meta.ini",
+        ]
     },
-    author=init.__author__,
-    author_email=init.__email__,
-    description=init.__description__,
-    license=init.__license__,
-    url=init.__url__,
+    author=META["author"],
+    author_email=META["email"],
+    description=META["description"],
+    license=META["license"],
+    url=META["url"],
     entry_points={
-        'qiime2.plugins':
-        [f'{init.__name__}={init.__package_name__}.plugin_setup:plugin']
+        "qiime2.plugins": [
+            f'{DIST_NAME}={PKG_NAME}.plugin_setup:plugin'
+        ]
     },
 )
