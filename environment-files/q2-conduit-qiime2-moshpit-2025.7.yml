@@ -3,7 +3,7 @@ channels:
 - conda-forge
 - bioconda
 dependencies:
-  - qiime2-amplicon
+  - qiime2-moshpit
   - pip
   - pip:
     - q2-conduit@git+https://github.com/biocore/q2-conduit.git
