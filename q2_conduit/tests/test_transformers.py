@@ -3,7 +3,7 @@ import pandas
 from pandas.testing import assert_frame_equal
 from qiime2.plugin.testing import TestPluginBase
 from q2_conduit import (
-    __package_name__, ConduitCountFormat, ConduitTaxonomyFormat)
+    PACKAGE_NAME, ConduitCountFormat, ConduitTaxonomyFormat)
 from q2_conduit._formats_and_types import (
     PROTEIN_ID_KEY, KINGDOM_KEY, PHYLUM_KEY, CLASS_KEY, ORDER_KEY,
     SPECIES_KEY, GENUS_KEY, FAMILY_KEY,
@@ -13,7 +13,7 @@ from q2_conduit._formats_and_types import (
 
 
 class TestConduitCountTableFormatTransformers(TestPluginBase):
-    package = f'{__package_name__}.tests'
+    package = f'{PACKAGE_NAME}.tests'
 
     expected_dict = {
         PROTEIN_GROUP_KEY: [
@@ -29,17 +29,20 @@ class TestConduitCountTableFormatTransformers(TestPluginBase):
             'TMA7B_HUMAN;TMA7_HUMAN', 'KVD24_HUMAN',
             'KV229_HUMAN;KVD26_HUMAN;KVD29_HUMAN',
             'A0A075B7D0_HUMAN',
-            'HV323_HUMAN;HV330_HUMAN;HV333_HUMAN;HV353_HUMAN;HV366_HUMAN;HV374_HUMAN;HVC05_HUMAN;HVC33_HUMAN',
+            'HV323_HUMAN;HV330_HUMAN;HV333_HUMAN;HV353_HUMAN;HV366_HUMAN;HV3'
+            '74_HUMAN;HVC05_HUMAN;HVC33_HUMAN',
             'KV320_HUMAN;KVD20_HUMAN', 'HV102_HUMAN;HV118_HUMAN',
             'A0A0N7I9E4_BACT4', 'A0A0P0ELD6_BACT4', 'A0A0P0ELK7_BACT4',
             'A0A0P0EY72_BACT4;A0A2N8I2H0_9BACT',
             'A0A174VQ70_BACT4;C6ISE9_BACT4', 'A0A174VUJ9_BACT4',
             'A0A174VUP5_BACT4;A0A174W0C1_BACT4',
-            'H2B1C_HUMAN;H2B1D_HUMAN;H2B1H_HUMAN;H2B1K_HUMAN;H2B1L_HUMAN;H2B1M_HUMAN;H2B1N_HUMAN;H2B2F_HUMAN'],
+            'H2B1C_HUMAN;H2B1D_HUMAN;H2B1H_HUMAN;H2B1K_HUMAN;H2B1L_HUMAN;H2B'
+            '1M_HUMAN;H2B1N_HUMAN;H2B2F_HUMAN'],
         GENES_KEY: [
             'TMA7;TMA7B', 'IGKV2D-24', 'IGKV2-29;IGKV2D-26;IGKV2D-29',
             'IGHV1OR15-1',
-            'IGHV3-23;IGHV3-30;IGHV3-30-3;IGHV3-30-5;IGHV3-33;IGHV3-53;IGHV3-66;IGHV3-74',
+            'IGHV3-23;IGHV3-30;IGHV3-30-3;IGHV3-30-5;IGHV3-33;IGHV3-53;IGHV'
+            '3-66;IGHV3-74',
             'IGKV3-20;IGKV3D-20', 'IGHV1-18;IGHV1-2', 'ahpC', 'pckA',
             'rplC', 'prfA', 'ERS852557_03644;ERS852557_03883',
             'lysC_2', 'rpfC_5;rpfC_6',
@@ -48,7 +51,8 @@ class TestConduitCountTableFormatTransformers(TestPluginBase):
             'Translation machinery-associated protein 7B',
             'Probable non-functional immunoglobulin kappa variable 2D-24',
             'Immunoglobulin kappa variable 2D-29',
-            'Immunoglobulin heavy variable 1/OR15-1 (non-functional) (Fragment)',
+            'Immunoglobulin heavy variable 1/OR15-1 (non-functional) (Fra'
+            'gment)',
             'Immunoglobulin heavy variable 3-74',
             'Immunoglobulin kappa variable 3D-20',
             'Immunoglobulin heavy variable 1-18',
@@ -83,7 +87,7 @@ class TestConduitCountTableFormatTransformers(TestPluginBase):
 
 
 class TestConduitTaxonomyFormatTransformers(TestPluginBase):
-    package = f'{__package_name__}.tests'
+    package = f'{PACKAGE_NAME}.tests'
 
     expected_dict = {
         PROTEIN_ID_KEY: [

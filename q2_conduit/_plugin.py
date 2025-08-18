@@ -18,7 +18,7 @@ def extract(
         conduit_taxonomy: pandas.DataFrame) -> \
         (pandas.DataFrame, pandas.DataFrame):
 
-    """Turn Conduit data into a feature table dataframe and a taxonomy dataframe.
+    """Turn Conduit data into a featuretable dataframe and a taxonomy dataframe
 
     Parameters
     ----------

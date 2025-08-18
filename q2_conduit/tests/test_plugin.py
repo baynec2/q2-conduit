@@ -1,18 +1,15 @@
-import numpy as np
 import pandas
 from pandas.testing import assert_frame_equal
 from qiime2.plugin.testing import TestPluginBase
-from q2_conduit import __package_name__
-from q2_conduit._formats_and_types import (
-    SPECIES_KEY, GENUS_KEY, FAMILY_KEY)
-from q2_conduit._plugin import extract, SAMPLE_ID_KEY, TAXON_KEY, FEATURE_KEY
+from q2_conduit import PACKAGE_NAME
+from q2_conduit._plugin import extract, SAMPLE_ID_KEY, FEATURE_KEY
 from q2_conduit.tests.test_transformers import (
     TestConduitCountTableFormatTransformers,
     TestConduitTaxonomyFormatTransformers)
 
 
 class TestExtractConduitData(TestPluginBase):
-    package = f'{__package_name__}.tests'
+    package = f'{PACKAGE_NAME}.tests'
 
     def test_extract(self):
         """Test the extract function to ensure it transforms data correctly."""

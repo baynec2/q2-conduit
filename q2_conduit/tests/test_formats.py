@@ -1,11 +1,11 @@
 from q2_conduit import (
-    __package_name__, ConduitCountFormat, ConduitTaxonomyFormat)
+    PACKAGE_NAME, ConduitCountFormat, ConduitTaxonomyFormat)
 from qiime2.plugin import ValidationError
 from qiime2.plugin.testing import TestPluginBase
 
 
 class TestConduitCountTableFormat(TestPluginBase):
-    package = f'{__package_name__}.tests'
+    package = f'{PACKAGE_NAME}.tests'
 
     def test_conduitcounttable_format_valid(self):
         filenames = ['protein_group_matrix_short.tsv']
@@ -30,7 +30,7 @@ class TestConduitCountTableFormat(TestPluginBase):
 
 
 class TestConduitTaxonomyFormat(TestPluginBase):
-    package = f'{__package_name__}.tests'
+    package = f'{PACKAGE_NAME}.tests'
 
     def test_conduittaxonomy_format_valid(self):
         filenames = ['database_taxonomy_short.tsv']

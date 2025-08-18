@@ -32,7 +32,8 @@ CITATIONS_FNAME = _meta["citations_fname"]
 __all__ = [
     "extract",
     "ConduitCountTable", "ConduitCountFormat", "ConduitCountDirectoryFormat",
-    "ConduitTaxonomyTable", "ConduitTaxonomyFormat", "ConduitTaxonomyDirectoryFormat",
-    "PROJECT_NAME", "PLUGIN_NAME", "PACKAGE_NAME", "DESCRIPTION", "LONG_DESCRIPTION",
+    "ConduitTaxonomyTable", "ConduitTaxonomyFormat",
+    "ConduitTaxonomyDirectoryFormat", "PROJECT_NAME", "PLUGIN_NAME",
+    "PACKAGE_NAME", "DESCRIPTION", "LONG_DESCRIPTION",
     "LICENSE", "AUTHOR", "EMAIL", "URL", "CITATIONS_FNAME", "__version__",
 ]

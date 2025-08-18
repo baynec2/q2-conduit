@@ -41,7 +41,7 @@ class ConduitCountFormat(model.TextFileFormat):
             self.path, expected_separator='\t',
             expected_columns=expected_columns,
             # expect at least one sample column
-            expected_min_col_len= len(expected_columns) + 1
+            expected_min_col_len=len(expected_columns) + 1
         )
 
     # df converter or "extract" will need to drop all the other columns except
