@@ -44,7 +44,10 @@ class TestExtractConduitData(TestPluginBase):
                 'A0A0P0ELD6': bact_tax_str,
                 'A0A0P0ELK7': bact_tax_str,
                 'A0A0P0EY72': bact_tax_str,
-                'A0A2N8I2H0': bact_tax_str,
+                'A0A2N8I2H0': "k__Pseudomonadati; p__Verrucomicrobiota; "
+                              "c__Verrucomicrobiia; o__Verrucomicrobiales; "
+                              "f__Akkermansiaceae; g__Akkermansia; "
+                              "s__Akkermansia muciniphila;",
                 'A0A174VQ70': bact_tax_str,
                 'C6ISE9': bact_tax_str,
                 'A0A174VUJ9': bact_tax_str,
