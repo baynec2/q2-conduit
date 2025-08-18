@@ -19,7 +19,7 @@ jobs:
       - name: Get q2-conduit and latest QIIME 2 amplicon environment
         shell: bash
         run: |
-          wget https://raw.githubusercontent.com/AmandaBirmingham/q2-conduit.git/main/environment-files/q2-conduit-qiime2-amplicon-development.yml
+          wget https://raw.githubusercontent.com/AmandaBirmingham/q2-conduit/refs/heads/main/environment-files/q2-conduit-qiime2-amplicon-development.yml
 
       - uses: conda-incubator/setup-miniconda@v2
         with:
