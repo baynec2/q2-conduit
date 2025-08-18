@@ -13,7 +13,7 @@ environment named `q2-conduit`, run
 ```
 conda env create \
  -n q2-conduit \
- -f https://raw.githubusercontent.com/AmandaBirmingham/q2-conduit.git/main/environment-files/q2-conduit-qiime2-amplicon-development.yml
+ -f https://raw.githubusercontent.com/biocore/q2-conduit.git/main/environment-files/q2-conduit-qiime2-amplicon-development.yml
 ```
 
 If instead installing the q2-conduit plugin into a pre-existing QIIME 2 
